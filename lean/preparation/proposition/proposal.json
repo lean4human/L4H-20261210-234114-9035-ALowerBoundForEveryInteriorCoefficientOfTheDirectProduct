@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For natural numbers $0\\le k\\le n$, let $Q_n(q)=\\prod_{h=1}^n(1-q^h)$, with $Q_0=1$, and let $g(n,k;q)=Q_n(q)/(Q_k(q)Q_{n-k}(q))$ be the Gaussian polynomial in $\\mathbb Z[q]$. A fitting pair of width $\\mu$ consists of natural-number tuples $a=(a_1,\\ldots,a_\\mu)$ and $b=(b_1,\\ldots,b_\\mu)$ with $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$. For a positive integer base shift $\\rho$, define $F_\\rho(n,k;q)=g(n,k;q^\\rho)\\prod_{h=1}^{n-k}\\sum_{\\ell=0}^{\\rho-1}q^{h\\ell}$, with the empty product equal to one. For a fitting pair at unit weight, set $A_\\rho(q)=\\prod_{i=1}^{\\mu}F_\\rho(b_i,a_i;q)$. Write $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$ and $d_\\rho=\\sum_{i=1}^{\\mu}D_\\rho(b_i,a_i)$.\n\nFor every fitting pair of width $\\mu\\ge3$ and every positive integer $\\rho$, the direct product $A_\\rho$ has degree $d_\\rho$. Writing $A_\\rho(q)=\\sum_{j=0}^{d_\\rho}A_jq^j$, we have $A_0=A_{d_\\rho}=1$ and $A_j\\ge2$ for every integer $1\\le j<d_\\rho$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- note.tex, proof of Theorem 1, gives q-Pascal, its boundary values and the zero extension.\nnoncomputable def gaussian : ℕ → ℕ → Polynomial ℤ\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 =>\n      gaussian n (k + 1) + Polynomial.X ^ (n - k) * gaussian n k\n\n-- note.tex, (fitting). By monotonicity the cross inequality is equivalent to a_μ ≤ b_1.\ndef fitting {μ : ℕ} (a b : Fin μ → ℕ) : Prop :=\n  StrictMono a ∧ StrictMono b ∧ ∀ i j, a i ≤ b j\n\n-- note.tex, under “Constant base shifts and neighboring statements”, defines b_{n,ρ} by a product of sums of powers.\nnoncomputable def baseFactor (n ρ : ℕ) : Polynomial ℤ :=\n  (Finset.range n).prod (fun j =>\n    (Finset.range ρ).sum (fun l => Polynomial.X ^ ((j + 1) * l)))\n\n-- note.tex, under “Constant base shifts and neighboring statements”, defines A_ρ. Reversing a gives B_ρ.\nnoncomputable def baseProduct {μ : ℕ} (ρ : ℕ) (a b : Fin μ → ℕ) : Polynomial ℤ :=\n  Finset.univ.prod (fun i : Fin μ =>\n    (gaussian (b i) (a i)).comp (Polynomial.X ^ ρ) * baseFactor (b i - a i) ρ)\n\n-- note.tex, proof of (flatbase), gives the direct degree d_ρ as the sum of D_ρ.\ndef directDegree {μ : ℕ} (ρ : ℕ) (a b : Fin μ → ℕ) : ℕ :=\n  Finset.univ.sum (fun i : Fin μ =>\n    let r := b i - a i\n    ρ * a i * r + (ρ - 1) * r * (r + 1) / 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (μ : ℕ) (a b : Fin μ → ℕ), fitting a b → 3 ≤ μ →\n    ∀ ρ : ℕ, 1 ≤ ρ →\n      let d := directDegree ρ a b\n      let A := baseProduct ρ a b\n      A.natDegree = d ∧ A.coeff 0 = 1 ∧ A.coeff d = 1 ∧\n        ∀ j : ℕ, 1 ≤ j → j < d → 2 ≤ A.coeff j\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-553f9b7f20fc50a361ed10e2897d55558eca09ed",
+  "reading": {
+    "en": {
+      "contribution": "Each shifted factor has positive coefficients throughout its degree range. Fitting at width at least three makes the second and third direct factors have positive degree, so their product has at least two positive convolution terms at each interior degree. Multiplying by the remaining factors preserves the bound, and the endpoint coefficients multiply to one.",
+      "credit": "So Okada proved the interior-coefficient argument. Haobo Ma and Wenlin Zhang give the positivity and endpoint details in the note, citing Okada's Proposition 9.47 and earlier Lemma 4.51 for factor positivity and Richard P. Stanley for the Gaussian partition interpretation.",
+      "motivation": "In the all-shift proof, one coefficient of the direct product is reduced by one. The lower bound guarantees that it still appears in the ordered nonzero coefficient list, so its position can be compared with the opposite end.",
+      "statement": "For natural numbers $0\\le k\\le n$, let $Q_n(q)=\\prod_{h=1}^n(1-q^h)$, with $Q_0=1$, and let $g(n,k;q)=Q_n(q)/(Q_k(q)Q_{n-k}(q))$ be the Gaussian polynomial in $\\mathbb Z[q]$. A fitting pair of width $\\mu$ consists of natural-number tuples $a=(a_1,\\ldots,a_\\mu)$ and $b=(b_1,\\ldots,b_\\mu)$ with $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$. For a positive integer base shift $\\rho$, define $F_\\rho(n,k;q)=g(n,k;q^\\rho)\\prod_{h=1}^{n-k}\\sum_{\\ell=0}^{\\rho-1}q^{h\\ell}$, with the empty product equal to one. For a fitting pair at unit weight, set $A_\\rho(q)=\\prod_{i=1}^{\\mu}F_\\rho(b_i,a_i;q)$. Write $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$ and $d_\\rho=\\sum_{i=1}^{\\mu}D_\\rho(b_i,a_i)$.\n\nFor every fitting pair of width $\\mu\\ge3$ and every positive integer $\\rho$, the direct product $A_\\rho$ has degree $d_\\rho$. Writing $A_\\rho(q)=\\sum_{j=0}^{d_\\rho}A_jq^j$, we have $A_0=A_{d_\\rho}=1$ and $A_j\\ge2$ for every integer $1\\le j<d_\\rho$.",
+      "title": "A lower bound for every interior coefficient of the direct product"
+    },
+    "zh": {
+      "contribution": "每个移位因子从零次到最高次的系数都为正。宽度至少为三时，相配条件使第二、第三个顺序因子的次数都为正，因此其乘积的每个内部系数都至少有两个正的卷积求和项。乘以其余因子仍保有该下界，各端点系数相乘则得到一。",
+      "credit": "So Okada 证明了关于内部系数的论证。Haobo Ma 和 Wenlin Zhang 在论文中给出了正性及端点系数的细节，关于因子的正性引用了 Okada 的命题 9.47 和更早的引理 4.51，关于高斯系数的分拆解释引用了 Richard P. Stanley。",
+      "motivation": "在适用于所有次数移位的证明中，顺序乘积的某个系数会减去一。这个下界保证所得系数仍出现在非零系数序列中，因此可以将其与另一端对应位置的系数比较。",
+      "statement": "对自然数 $0\\le k\\le n$，令 $Q_n(q)=\\prod_{h=1}^n(1-q^h)$，其中 $Q_0=1$，并令 $g(n,k;q)=Q_n(q)/(Q_k(q)Q_{n-k}(q))$ 为 $\\mathbb Z[q]$ 中的高斯多项式。 宽度为 $\\mu$ 的相配元组对由自然数元组 $a=(a_1,\\ldots,a_\\mu)$ 和 $b=(b_1,\\ldots,b_\\mu)$ 组成，满足 $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$。 对正整数基移位 $\\rho$，定义 $F_\\rho(n,k;q)=g(n,k;q^\\rho)\\prod_{h=1}^{n-k}\\sum_{\\ell=0}^{\\rho-1}q^{h\\ell}$，其中空积为一。 对相配元组对，在权重为一时令 $A_\\rho(q)=\\prod_{i=1}^{\\mu}F_\\rho(b_i,a_i;q)$。记 $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$，$d_\\rho=\\sum_{i=1}^{\\mu}D_\\rho(b_i,a_i)$。\n\n对每个宽度 $\\mu\\ge3$ 的相配元组对和每个正整数 $\\rho$，顺序乘积 $A_\\rho$ 的次数为 $d_\\rho$。写作 $A_\\rho(q)=\\sum_{j=0}^{d_\\rho}A_jq^j$，则 $A_0=A_{d_\\rho}=1$，且对每个整数 $1\\le j<d_\\rho$，都有 $A_j\\ge2$。",
+      "title": "顺序乘积各内部系数的下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234114-9035-ALowerBoundForEveryInteriorCoefficientOfTheDirectProduct",
+  "review_scope": {
+    "boundary_cases": "$\\rho=1$, $a_1=0$ and $a_\\mu=b_1$ are allowed. The bound two is for strictly interior degrees and both boundary coefficients are one.",
+    "correspondence": {
+      "conclusion": "$A_\\rho=\\sum_{j=0}^{d_\\rho}A_jq^j$ with $A_0=A_{d_\\rho}=1$ and $A_j\\ge2$ for every $1\\le j<d_\\rho$.",
+      "correspondence": "The direct product uses only the factors indexed by `(b i, a i)`, whose degree sum has an exact division by two because each triangular numerator contains consecutive factors. `A.natDegree = d` and the two coefficient identities encode the expansion with top and constant coefficients one. The bound `1 ≤ j → j < d → 2 ≤ A.coeff j` covers exactly the interior in So Okada's lemma (note.tex 399–403). At base one the fitting width-three example has d=6, so the interior quantification has instances.",
+      "definitions": "The Gaussian polynomial $\\left[\\begin{smallmatrix}n\\\\k\\end{smallmatrix}\\right]_q$ is $Q_n/(Q_kQ_{n-k})\\in\\mathbb Z[q]$, where $Q_n=\\prod_{j=1}^n(1-q^j)$ and $Q_0=1$. The proof gives boundary values 1 for $k=0,n$, zero outside $0\\le k\\le n$, and the q-Pascal recurrence $g(n,k)=g(n-1,k)+q^{n-k}g(n-1,k-1)$ for interior $k$. A fitting pair is a pair of natural tuples of length $\\mu$ with $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$. For $\\rho\\ge1$, $b_{n,\\rho}(q)=Q_n(q^\\rho)/Q_n(q)=\\prod_{j=1}^n\\sum_{l=0}^{\\rho-1}q^{jl}$. A direct factor is $g(b_i,a_i)(q^\\rho)b_{b_i-a_i,\\rho}(q)$. $A_\\rho$ is the product of the direct factors, and $B_\\rho$ is obtained by replacing each $a_i$ by $a_{\\mu+1-i}$. $P_{\\rho,e}=A_\\rho-q^e B_\\rho$. $d_\\rho=\\sum_i D_\\rho(b_i,a_i)$ with $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$. $A_j$ is the coefficient of $q^j$ in $A_\\rho$.",
+      "hypotheses": "Fitting, width at least three, positive integral constant base shift, and unit weights.",
+      "reviewer": "site-review-GQtHgGD4ByOC8cFzmIz8Aza7oU1RXD9FGKmwWH8O8uk",
+      "scope": "Original curated target direct-b7e98bf2fe14ee10faf8a4cd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For natural numbers $0\\le k\\le n$, let $Q_n(q)=\\prod_{h=1}^n(1-q^h)$, with $Q_0=1$, and let $g(n,k;q)=Q_n(q)/(Q_k(q)Q_{n-k}(q))$ be the Gaussian polynomial in $\\mathbb Z[q]$. A fitting pair of width $\\mu$ consists of natural-number tuples $a=(a_1,\\ldots,a_\\mu)$ and $b=(b_1,\\ldots,b_\\mu)$ with $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$. For a positive integer base shift $\\rho$, define $F_\\rho(n,k;q)=g(n,k;q^\\rho)\\prod_{h=1}^{n-k}\\sum_{\\ell=0}^{\\rho-1}q^{h\\ell}$, with the empty product equal to one. For a fitting pair at unit weight, set $A_\\rho(q)=\\prod_{i=1}^{\\mu}F_\\rho(b_i,a_i;q)$. Write $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$ and $d_\\rho=\\sum_{i=1}^{\\mu}D_\\rho(b_i,a_i)$.\n\nFor every fitting pair of width $\\mu\\ge3$ and every positive integer $\\rho$, the direct product $A_\\rho$ has degree $d_\\rho$. Writing $A_\\rho(q)=\\sum_{j=0}^{d_\\rho}A_jq^j$, we have $A_0=A_{d_\\rho}=1$ and $A_j\\ge2$ for every integer $1\\le j<d_\\rho$."
+    },
+    "dependencies": "Gaussian rectangle-partition enumeration as cited to Stanley, the positivity of shifted factors also related to Okada's Proposition 9.47 and earlier Lemma 4.51, and the source's convolution of two positive-degree factors.",
+    "domains": "$\\mu$, tuple entries and $j$ are natural numbers. $\\rho$ is a positive integer and $A_j\\in\\mathbb Z$.",
+    "nonvacuity": "The example $a=(0,1,2),b=(2,3,4)$ following Theorem 1 is fitting at width three. For $\\rho=1$ it has $d_1=6$ and a nonempty interior of degrees.",
+    "preparer": "site-publication-553f9b7f20fc50a361ed10e2897d55558eca09ed",
+    "reviewer": "site-review-GQtHgGD4ByOC8cFzmIz8Aza7oU1RXD9FGKmwWH8O8uk",
+    "source_sha256": "ad40a4f05c23db772284a6268e79ffd6fb05d924185a68fb286d0dde918ad73e",
+    "target_digest": "cff15669c19c635d3ceb5b6f8b2bee99b0fc8812e122dc9fb0d2fb88a837f44e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 399–403",
+    "path": "README.md",
+    "prior_credit": "So Okada proved the interior-coefficient argument. Haobo Ma and Wenlin Zhang give the positivity and endpoint details in the note, citing Okada's Proposition 9.47 and earlier Lemma 4.51 for factor positivity and Richard P. Stanley for the Gaussian partition interpretation.",
+    "revision": "553f9b7f20fc50a361ed10e2897d55558eca09ed",
+    "sha256": "ad40a4f05c23db772284a6268e79ffd6fb05d924185a68fb286d0dde918ad73e"
+  },
+  "source_digest": "ad40a4f05c23db772284a6268e79ffd6fb05d924185a68fb286d0dde918ad73e",
+  "sources": {
+    "README.md": {
+      "sha256": "ad40a4f05c23db772284a6268e79ffd6fb05d924185a68fb286d0dde918ad73e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- note.tex, proof of Theorem 1, gives q-Pascal, its boundary values and the zero extension.\nnoncomputable def gaussian : ℕ → ℕ → Polynomial ℤ\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 =>\n      gaussian n (k + 1) + Polynomial.X ^ (n - k) * gaussian n k\n\n-- note.tex, (fitting). By monotonicity the cross inequality is equivalent to a_μ ≤ b_1.\ndef fitting {μ : ℕ} (a b : Fin μ → ℕ) : Prop :=\n  StrictMono a ∧ StrictMono b ∧ ∀ i j, a i ≤ b j\n\n-- note.tex, under “Constant base shifts and neighboring statements”, defines b_{n,ρ} by a product of sums of powers.\nnoncomputable def baseFactor (n ρ : ℕ) : Polynomial ℤ :=\n  (Finset.range n).prod (fun j =>\n    (Finset.range ρ).sum (fun l => Polynomial.X ^ ((j + 1) * l)))\n\n-- note.tex, under “Constant base shifts and neighboring statements”, defines A_ρ. Reversing a gives B_ρ.\nnoncomputable def baseProduct {μ : ℕ} (ρ : ℕ) (a b : Fin μ → ℕ) : Polynomial ℤ :=\n  Finset.univ.prod (fun i : Fin μ =>\n    (gaussian (b i) (a i)).comp (Polynomial.X ^ ρ) * baseFactor (b i - a i) ρ)\n\n-- note.tex, proof of (flatbase), gives the direct degree d_ρ as the sum of D_ρ.\ndef directDegree {μ : ℕ} (ρ : ℕ) (a b : Fin μ → ℕ) : ℕ :=\n  Finset.univ.sum (fun i : Fin μ =>\n    let r := b i - a i\n    ρ * a i * r + (ρ - 1) * r * (r + 1) / 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (μ : ℕ) (a b : Fin μ → ℕ), fitting a b → 3 ≤ μ →\n    ∀ ρ : ℕ, 1 ≤ ρ →\n      let d := directDegree ρ a b\n      let A := baseProduct ρ a b\n      A.natDegree = d ∧ A.coeff 0 = 1 ∧ A.coeff d = 1 ∧\n        ∀ j : ℕ, 1 ≤ j → j < d → 2 ≤ A.coeff j\n",
+    "state": "preparing",
+    "target_digest": "cff15669c19c635d3ceb5b6f8b2bee99b0fc8812e122dc9fb0d2fb88a837f44e"
+  },
+  "target_id": "proposition"
+}

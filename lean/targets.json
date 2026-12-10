@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-234114-9035-ALowerBoundForEveryInteriorCoefficientOfTheDirectProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For natural numbers $0\\le k\\le n$, let $Q_n(q)=\\prod_{h=1}^n(1-q^h)$, with $Q_0=1$, and let $g(n,k;q)=Q_n(q)/(Q_k(q)Q_{n-k}(q))$ be the Gaussian polynomial in $\\mathbb Z[q]$. A fitting pair of width $\\mu$ consists of natural-number tuples $a=(a_1,\\ldots,a_\\mu)$ and $b=(b_1,\\ldots,b_\\mu)$ with $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$. For a positive integer base shift $\\rho$, define $F_\\rho(n,k;q)=g(n,k;q^\\rho)\\prod_{h=1}^{n-k}\\sum_{\\ell=0}^{\\rho-1}q^{h\\ell}$, with the empty product equal to one. For a fitting pair at unit weight, set $A_\\rho(q)=\\prod_{i=1}^{\\mu}F_\\rho(b_i,a_i;q)$. Write $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$ and $d_\\rho=\\sum_{i=1}^{\\mu}D_\\rho(b_i,a_i)$.\n\nFor every fitting pair of width $\\mu\\ge3$ and every positive integer $\\rho$, the direct product $A_\\rho$ has degree $d_\\rho$. Writing $A_\\rho(q)=\\sum_{j=0}^{d_\\rho}A_jq^j$, we have $A_0=A_{d_\\rho}=1$ and $A_j\\ge2$ for every integer $1\\le j<d_\\rho$.",
+          "title": "A lower bound for every interior coefficient of the direct product",
+          "value": "In the all-shift proof, one coefficient of the direct product is reduced by one. The lower bound guarantees that it still appears in the ordered nonzero coefficient list, so its position can be compared with the opposite end.\n\nEach shifted factor has positive coefficients throughout its degree range. Fitting at width at least three makes the second and third direct factors have positive degree, so their product has at least two positive convolution terms at each interior degree. Multiplying by the remaining factors preserves the bound, and the endpoint coefficients multiply to one."
+        },
+        "zh": {
+          "statement": "对自然数 $0\\le k\\le n$，令 $Q_n(q)=\\prod_{h=1}^n(1-q^h)$，其中 $Q_0=1$，并令 $g(n,k;q)=Q_n(q)/(Q_k(q)Q_{n-k}(q))$ 为 $\\mathbb Z[q]$ 中的高斯多项式。 宽度为 $\\mu$ 的相配元组对由自然数元组 $a=(a_1,\\ldots,a_\\mu)$ 和 $b=(b_1,\\ldots,b_\\mu)$ 组成，满足 $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$。 对正整数基移位 $\\rho$，定义 $F_\\rho(n,k;q)=g(n,k;q^\\rho)\\prod_{h=1}^{n-k}\\sum_{\\ell=0}^{\\rho-1}q^{h\\ell}$，其中空积为一。 对相配元组对，在权重为一时令 $A_\\rho(q)=\\prod_{i=1}^{\\mu}F_\\rho(b_i,a_i;q)$。记 $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$，$d_\\rho=\\sum_{i=1}^{\\mu}D_\\rho(b_i,a_i)$。\n\n对每个宽度 $\\mu\\ge3$ 的相配元组对和每个正整数 $\\rho$，顺序乘积 $A_\\rho$ 的次数为 $d_\\rho$。写作 $A_\\rho(q)=\\sum_{j=0}^{d_\\rho}A_jq^j$，则 $A_0=A_{d_\\rho}=1$，且对每个整数 $1\\le j<d_\\rho$，都有 $A_j\\ge2$。",
+          "title": "顺序乘积各内部系数的下界",
+          "value": "在适用于所有次数移位的证明中，顺序乘积的某个系数会减去一。这个下界保证所得系数仍出现在非零系数序列中，因此可以将其与另一端对应位置的系数比较。\n\n每个移位因子从零次到最高次的系数都为正。宽度至少为三时，相配条件使第二、第三个顺序因子的次数都为正，因此其乘积的每个内部系数都至少有两个正的卷积求和项。乘以其余因子仍保有该下界，各端点系数相乘则得到一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 399–403",
+        "path": "README.md",
+        "prior_credit": "So Okada proved the interior-coefficient argument. Haobo Ma and Wenlin Zhang give the positivity and endpoint details in the note, citing Okada's Proposition 9.47 and earlier Lemma 4.51 for factor positivity and Richard P. Stanley for the Gaussian partition interpretation.",
+        "revision": "553f9b7f20fc50a361ed10e2897d55558eca09ed",
+        "sha256": "ad40a4f05c23db772284a6268e79ffd6fb05d924185a68fb286d0dde918ad73e"
+      },
+      "state": "preparing",
+      "target_digest": "cff15669c19c635d3ceb5b6f8b2bee99b0fc8812e122dc9fb0d2fb88a837f44e"
+    }
+  }
 }

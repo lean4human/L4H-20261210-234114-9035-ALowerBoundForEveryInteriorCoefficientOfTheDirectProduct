@@ -24,6 +24,30 @@
           "value": "在适用于所有次数移位的证明中，顺序乘积的某个系数会减去一。这个下界保证所得系数仍出现在非零系数序列中，因此可以将其与另一端对应位置的系数比较。\n\n每个移位因子从零次到最高次的系数都为正。宽度至少为三时，相配条件使第二、第三个顺序因子的次数都为正，因此其乘积的每个内部系数都至少有两个正的卷积求和项。乘以其余因子仍保有该下界，各端点系数相乘则得到一。"
         }
       },
+      "review": {
+        "boundary_cases": "$\\rho=1$, $a_1=0$ and $a_\\mu=b_1$ are allowed. The bound two is for strictly interior degrees and both boundary coefficients are one.",
+        "correspondence": {
+          "conclusion": "$A_\\rho=\\sum_{j=0}^{d_\\rho}A_jq^j$ with $A_0=A_{d_\\rho}=1$ and $A_j\\ge2$ for every $1\\le j<d_\\rho$.",
+          "correspondence": "The direct product uses only the factors indexed by `(b i, a i)`, whose degree sum has an exact division by two because each triangular numerator contains consecutive factors. `A.natDegree = d` and the two coefficient identities encode the expansion with top and constant coefficients one. The bound `1 ≤ j → j < d → 2 ≤ A.coeff j` covers exactly the interior in So Okada's lemma (note.tex 399–403). At base one the fitting width-three example has d=6, so the interior quantification has instances.",
+          "definitions": "The Gaussian polynomial $\\left[\\begin{smallmatrix}n\\\\k\\end{smallmatrix}\\right]_q$ is $Q_n/(Q_kQ_{n-k})\\in\\mathbb Z[q]$, where $Q_n=\\prod_{j=1}^n(1-q^j)$ and $Q_0=1$. The proof gives boundary values 1 for $k=0,n$, zero outside $0\\le k\\le n$, and the q-Pascal recurrence $g(n,k)=g(n-1,k)+q^{n-k}g(n-1,k-1)$ for interior $k$. A fitting pair is a pair of natural tuples of length $\\mu$ with $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$. For $\\rho\\ge1$, $b_{n,\\rho}(q)=Q_n(q^\\rho)/Q_n(q)=\\prod_{j=1}^n\\sum_{l=0}^{\\rho-1}q^{jl}$. A direct factor is $g(b_i,a_i)(q^\\rho)b_{b_i-a_i,\\rho}(q)$. $A_\\rho$ is the product of the direct factors, and $B_\\rho$ is obtained by replacing each $a_i$ by $a_{\\mu+1-i}$. $P_{\\rho,e}=A_\\rho-q^e B_\\rho$. $d_\\rho=\\sum_i D_\\rho(b_i,a_i)$ with $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$. $A_j$ is the coefficient of $q^j$ in $A_\\rho$.",
+          "hypotheses": "Fitting, width at least three, positive integral constant base shift, and unit weights.",
+          "reviewer": "site-review-GQtHgGD4ByOC8cFzmIz8Aza7oU1RXD9FGKmwWH8O8uk",
+          "scope": "Original curated target direct-b7e98bf2fe14ee10faf8a4cd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For natural numbers $0\\le k\\le n$, let $Q_n(q)=\\prod_{h=1}^n(1-q^h)$, with $Q_0=1$, and let $g(n,k;q)=Q_n(q)/(Q_k(q)Q_{n-k}(q))$ be the Gaussian polynomial in $\\mathbb Z[q]$. A fitting pair of width $\\mu$ consists of natural-number tuples $a=(a_1,\\ldots,a_\\mu)$ and $b=(b_1,\\ldots,b_\\mu)$ with $0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu$. For a positive integer base shift $\\rho$, define $F_\\rho(n,k;q)=g(n,k;q^\\rho)\\prod_{h=1}^{n-k}\\sum_{\\ell=0}^{\\rho-1}q^{h\\ell}$, with the empty product equal to one. For a fitting pair at unit weight, set $A_\\rho(q)=\\prod_{i=1}^{\\mu}F_\\rho(b_i,a_i;q)$. Write $D_\\rho(n,k)=\\rho k(n-k)+(\\rho-1)(n-k)(n-k+1)/2$ and $d_\\rho=\\sum_{i=1}^{\\mu}D_\\rho(b_i,a_i)$.\n\nFor every fitting pair of width $\\mu\\ge3$ and every positive integer $\\rho$, the direct product $A_\\rho$ has degree $d_\\rho$. Writing $A_\\rho(q)=\\sum_{j=0}^{d_\\rho}A_jq^j$, we have $A_0=A_{d_\\rho}=1$ and $A_j\\ge2$ for every integer $1\\le j<d_\\rho$."
+        },
+        "dependencies": "Gaussian rectangle-partition enumeration as cited to Stanley, the positivity of shifted factors also related to Okada's Proposition 9.47 and earlier Lemma 4.51, and the source's convolution of two positive-degree factors.",
+        "domains": "$\\mu$, tuple entries and $j$ are natural numbers. $\\rho$ is a positive integer and $A_j\\in\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "c70f4c0e65d455a83944f5afefe5c33dd6c40e65e81fd2d0e9c1bd635cec776f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "614f7d77c967df52b594697f188e79042f9f8bf9f78d9dbdb93445daaab7c151"
+        },
+        "nonvacuity": "The example $a=(0,1,2),b=(2,3,4)$ following Theorem 1 is fitting at width three. For $\\rho=1$ it has $d_1=6$ and a nonempty interior of degrees.",
+        "preparer": "site-publication-553f9b7f20fc50a361ed10e2897d55558eca09ed",
+        "reviewer": "site-review-GQtHgGD4ByOC8cFzmIz8Aza7oU1RXD9FGKmwWH8O8uk",
+        "source_sha256": "ad40a4f05c23db772284a6268e79ffd6fb05d924185a68fb286d0dde918ad73e",
+        "target_digest": "cff15669c19c635d3ceb5b6f8b2bee99b0fc8812e122dc9fb0d2fb88a837f44e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "553f9b7f20fc50a361ed10e2897d55558eca09ed",
         "sha256": "ad40a4f05c23db772284a6268e79ffd6fb05d924185a68fb286d0dde918ad73e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cff15669c19c635d3ceb5b6f8b2bee99b0fc8812e122dc9fb0d2fb88a837f44e"
     }
   }
